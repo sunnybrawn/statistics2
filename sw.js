@@ -1,8 +1,8 @@
 /* オンライン時は常に最新を取得。VERSION を上げると古いキャッシュが消える */
-const VERSION='v3';
+const VERSION='v4';
 const APP_CACHE='stats2-app-'+VERSION;
 const FONT_CACHE='stats2-fonts';
-const APP_FILES=['./','./index.html','./manifest.webmanifest','./icon-180.png','./icon-192.png','./icon-512.png'];
+const APP_FILES=['./','./index.html','./manifest.webmanifest','./lessons.js','./icon-180.png','./icon-192.png','./icon-512.png'];
 
 self.addEventListener('install',e=>{
   e.waitUntil(caches.open(APP_CACHE).then(c=>c.addAll(APP_FILES)).then(()=>self.skipWaiting()));

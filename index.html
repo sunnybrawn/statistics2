@@ -100,6 +100,21 @@ th{background:var(--aiS);color:var(--ai)}
 .links a small{display:block;color:var(--sub)}
 .warn{margin:12px 0 0;padding:10px 12px;border-radius:10px;background:var(--ngS);font-size:15px}
 .warn b{color:var(--shu);margin-right:8px;font-size:13px}
+.why{margin:4px 0 14px;padding:12px 14px;border-radius:12px;background:var(--aiS);font-size:15px}
+.ls h3{font-size:16px;margin:18px 0 6px;padding-left:10px;border-left:4px solid var(--ai)}
+.ls p{margin:0 0 8px}
+.fm{margin:8px 0;padding:10px 14px;border-radius:10px;background:var(--bg);border:1px solid var(--line);font-weight:700;font-size:16px;overflow-x:auto;white-space:nowrap}
+table.sym{border-collapse:collapse;font-size:14px;margin:4px 0 8px;width:auto;background:none}
+.sym th,.sym td{border:0;background:none;text-align:left;vertical-align:top}
+.sym th{padding:3px 14px 3px 0;color:var(--ai);white-space:nowrap;font-weight:700}
+.sym td{padding:3px 0;color:var(--sub);white-space:normal}
+.exq{margin:10px 0;border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--paper)}
+.exq .t{font-size:13px;color:var(--shu);font-weight:700}
+.exq summary{cursor:pointer;color:var(--ai);font-weight:700;min-height:44px;display:flex;align-items:center}
+.exq .a{padding:8px 0 2px;border-top:1px dashed var(--line)}
+.sum{margin-top:18px;padding-top:4px;border-top:1px solid var(--line)}
+.trap{margin:6px 0 0;padding:10px 12px 10px 2em;border-radius:10px;background:var(--ngS);font-size:15px}
+.trap li{margin:3px 0}
 .rel{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 10px}
 .rel a{font-size:13px;padding:6px 10px;border-radius:999px;background:var(--aiS);color:var(--ai);text-decoration:none}
 .exl{margin-top:8px;font-size:14px;color:var(--sub)}
@@ -130,7 +145,7 @@ th{background:var(--aiS);color:var(--ai)}
   <p class="hint">電卓は + − * / ^ ( ) と sqrt(), exp(), log() が使えます。問題は教科書とブログの範囲からこのアプリ用に作ったオリジナルです。</p>
 </div>
 
-<div id="v-notes" hidden><h2 class="sec">要点ノート</h2><p class="hint" style="margin:-6px 0 10px">教科書の章立てに沿って、ブログ講座の内容をまとめ直しました。</p><nav class="chnav scroll" id="chnav" aria-label="章"></nav><div id="notes"></div></div>
+<div id="v-notes" hidden><h2 class="sec">要点ノート</h2><p class="hint" style="margin:-6px 0 10px">教科書の章立てに沿って、考え方・公式の意味・例題・つまずきポイントをまとめました。このノートだけで理解できるように書いています。</p><nav class="chnav scroll" id="chnav" aria-label="章"></nav><div id="notes"></div></div>
 
 <div id="v-tables" hidden>
   <h2 class="sec">標準正規分布表（上側確率 P(Z ≥ z)）</h2>
@@ -184,6 +199,7 @@ th{background:var(--aiS);color:var(--ai)}
 </section>
 </main>
 
+<script src="lessons.js"></script>
 <script>
 {
 const $=s=>document.querySelector(s);
@@ -360,7 +376,7 @@ const Q=[
 [10,'n=20 の単回帰で、傾き b=2.4、標準誤差 0.8。H₀: β=0 の t値と自由度は？',['3.0, 自由度18','3.0, 自由度19','1.92, 自由度18','0.33, 自由度18'],0,'t=2.4/0.8=3.0、自由度 n−2=18。',17],
 [11,'4群・各5データの一元配置分散分析。F統計量の自由度は？',['(4, 20)','(3, 16)','(3, 19)','(4, 16)'],1,'群間 m−1=3、群内 N−m=20−4=16。',16],
 [11,'3群・合計15データ。S_B=60、S_W=80 のとき F値は？',['0.75','4.5','2.25','9'],1,'MS_B=60/2=30、MS_W=80/12≈6.67。F=30/6.67=4.5。',16]
-];
+].concat(window.Q2||[]);
 const chName=c=>(c===11?'補章':'第'+c+'章')+' '+CH[c][0];
 
 // ---- 演習 ----
@@ -417,7 +433,11 @@ $('#calcIn').addEventListener('input',ev=>{
 
 // ---- 要点ノート・リンク ----
 $('#chnav').innerHTML=CH.slice(1).map((c,i)=>'<a href="#ch'+(i+1)+'">'+(i+1===11?'補':(i+1))+'</a>').join('');
-$('#notes').innerHTML=CH.slice(1).map((c,i)=>{const n=i+1;const cnt=Q.filter(q=>q[0]===n).length;return '<div class="card note" id="ch'+n+'"><div class="lec">'+(n===11?'補章':'第'+n+'章')+'　·　教科書 '+c[1]+(c[1].startsWith('p.')?'〜':'')+'</div><h2>'+c[0]+'</h2><ul>'+c[3].map(x=>'<li>'+x+'</li>').join('')+'</ul><p class="warn"><b>混同注意</b>'+c[4]+'</p><div class="rel">'+c[2].map(l=>'<a href="'+url(l)+'">ブログ第'+l+'回 '+LEC[l][0]+'</a>').join('')+'</div><button class="btn sm" data-practice="'+n+'">この章の問題を解く（'+cnt+'問）</button></div>'}).join('');
+const lessonHTML=n=>{const L=(window.LS||{})[n];if(!L)return '';
+  return '<p class="why">'+L.why+'</p><div class="ls">'+L.sec.map(x=>'<h3>'+x.h+'</h3><p>'+x.p+'</p>'+(x.f?'<div class="fm">'+x.f+'</div>':'')+(x.sym?'<table class="sym">'+x.sym.map(r=>'<tr><th>'+r[0]+'</th><td>'+r[1]+'</td></tr>').join('')+'</table>':'')).join('')
+  +'<h3>例題（まず自分で解いてから開く）</h3>'+L.ex.map((e,i)=>'<div class="exq"><div class="t">例題'+(i+1)+'</div><p>'+e.q+'</p><details><summary>解き方を見る</summary><div class="a">'+e.a+'</div></details></div>').join('')
+  +'<h3>つまずきポイント</h3><ul class="trap">'+L.trap.map(t=>'<li>'+t+'</li>').join('')+'</ul></div>'};
+$('#notes').innerHTML=CH.slice(1).map((c,i)=>{const n=i+1;const cnt=Q.filter(q=>q[0]===n).length;return '<div class="card note" id="ch'+n+'"><div class="lec">'+(n===11?'補章':'第'+n+'章')+'　·　教科書 '+c[1]+(c[1].startsWith('p.')?'〜':'')+'</div><h2>'+c[0]+'</h2>'+lessonHTML(n)+'<div class="sum"><h3 style="font-size:16px;margin:12px 0 6px">公式まとめ（復習用）</h3><ul>'+c[3].map(x=>'<li>'+x+'</li>').join('')+'</ul><p class="warn"><b>混同注意</b>'+c[4]+'</p></div><p class="hint">もっと読みたいとき（任意）</p><div class="rel" style="margin-top:4px">'+c[2].map(l=>'<a href="'+url(l)+'">ブログ第'+l+'回 '+LEC[l][0]+'</a>').join('')+'</div><button class="btn sm" data-practice="'+n+'">この章の問題を解く（'+cnt+'問）</button></div>'}).join('');
 $('#notes').addEventListener('click',ev=>{const b=ev.target.closest('[data-practice]');if(!b)return;fsel.value=b.dataset.practice;store.set('s2filter2',fsel.value);pos=0;showView('practice');build()});
 $('#chnav').addEventListener('click',ev=>{const a=ev.target.closest('a');if(!a)return;ev.preventDefault();const t=document.getElementById(a.getAttribute('href').slice(1));if(t)t.scrollIntoView({behavior:'smooth',block:'start'})});
 $('#lecLinks').innerHTML=CH.slice(1).map((c,i)=>'<h3 class="lh">'+chName(i+1)+'</h3>'+c[2].map(l=>'<a href="'+url(l)+'">第'+l+'回 '+LEC[l][0]+'<small>とけたろうブログ</small></a>').join('')).join('');
