@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>統計検定2級 演習ノート</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1C2028" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="統計2級">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 静かな勉強机。集中を邪魔しない、几帳面な道具。
+   IDEA: 方眼ノートと問題集を見開きで置いた机。左に問題、右に方眼の計算用紙。
+   PICTURE: 右ページ全面の方眼メモ（Apple Pencilで書ける）そのものが主役。
+   COLOUR+TYPE: 白い紙・藍インク #1d3a6e・採点の朱 #d23c2a。Zen Kaku Gothic New。
+   LAYOUT: 横向きiPadは見開き2ペイン、縦向き・狭い画面は上下に積む。 */
+:root{color-scheme:light dark;--bg:light-dark(#f3f1ec,#14171c);--paper:light-dark(#ffffff,#1c2028);--ink:light-dark(#1b2230,#e6e8ee);--sub:light-dark(#5d6575,#9aa2b1);--line:light-dark(#dfe3ea,#2c323d);--grid:light-dark(#e7edf6,#252b35);--grid2:light-dark(#cfd9e8,#313948);--ai:light-dark(#1d3a6e,#8fb0ec);--aiS:light-dark(#e8eef8,#22304a);--shu:light-dark(#d23c2a,#ff7a66);--ok:light-dark(#1f7a4d,#5fd39a);--okS:light-dark(#e6f4ec,#183326);--ngS:light-dark(#fbeae7,#3a1f1b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;display:flex;flex-direction:column;height:100dvh;background:var(--bg);color:var(--ink);font:16px/1.6 "Zen Kaku Gothic New","Hiragino Sans","Noto Sans JP",sans-serif;overflow:hidden;-webkit-text-size-adjust:100%}
+button,select,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--ai);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{display:flex;align-items:center;gap:12px;padding:10px max(16px,env(safe-area-inset-left)) 10px max(16px,env(safe-area-inset-left));padding-top:max(10px,env(safe-area-inset-top));background:var(--paper);border-bottom:1px solid var(--line);flex-wrap:wrap}
+.top h1{font-size:18px;margin:0;font-weight:700;letter-spacing:.02em;white-space:nowrap}
+.top h1 span{color:var(--shu)}
+.tabs{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap}
+.tabs button{border:0;background:none;min-height:44px;padding:0 14px;border-radius:10px;color:var(--sub);font-weight:500}
+.tabs button[aria-selected=true]{background:var(--aiS);color:var(--ai);font-weight:700}
+.app{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);flex:1;min-height:0}
+.pane{overflow:auto;padding:20px clamp(16px,2.4vw,28px) 40px;-webkit-overflow-scrolling:touch}
+.memo{position:relative;border-left:1px solid var(--line);background:var(--paper);display:grid;grid-template-rows:auto 1fr}
+@media (max-width:899px){body{overflow:auto;display:block;height:auto}.app{display:block;height:auto}.pane{overflow:visible}.memo{border-left:0;border-top:1px solid var(--line);height:72dvh}}
+.memo.full{position:fixed;inset:0;z-index:20;height:100dvh;border:0}
+</style>
+<header class="top">
+  <h1>統計検定<span>2級</span> 演習ノート</h1>
+  <nav class="tabs" role="tablist">
+    <button role="tab" data-v="practice" aria-selected="true">演習</button>
+    <button role="tab" data-v="notes" aria-selected="false">要点ノート</button>
+    <button role="tab" data-v="tables" aria-selected="false">数表</button>
+    <button role="tab" data-v="links" aria-selected="false">教材リンク</button>
+  </nav>
+</header>
+<main class="app">
+<section class="pane" id="left">
+<style>
+.bar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:14px}
+select{min-height:44px;border:1px solid var(--line);border-radius:10px;background:var(--paper);padding:0 10px;font-size:16px;max-width:100%}
+.btn{min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--paper);font-weight:500}
+.btn.pri{background:var(--ai);border-color:var(--ai);color:var(--paper)}
+.stat{margin-left:auto;color:var(--sub);font-size:14px;white-space:nowrap}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:20px clamp(16px,2vw,24px)}
+.lec{font-size:13px;color:var(--ai);font-weight:700}
+.q{font-size:18px;line-height:1.75;margin:6px 0 16px}
+.ch{display:grid;gap:8px}
+.ch button{text-align:left;min-height:52px;padding:10px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--paper);display:flex;gap:12px;align-items:center;font-size:16px}
+.ch button b{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--aiS);color:var(--ai);font-size:14px}
+.ch button.ok{border-color:var(--ok);background:var(--okS)}
+.ch button.ng{border-color:var(--shu);background:var(--ngS)}
+.ex{margin-top:16px;padding:14px 16px;border-radius:12px;background:var(--aiS);display:none}
+.ex.show{display:block}
+.ex h3{margin:0 0 4px;font-size:16px}
+.ex .ok{color:var(--ok)}.ex .ng{color:var(--shu)}
+.ex a{color:var(--ai)}
+.nav{display:flex;justify-content:space-between;gap:8px;margin-top:16px}
+.dots{display:flex;flex-wrap:wrap;gap:6px;margin-top:18px}
+.dots button{width:34px;height:34px;border-radius:9px;border:1px solid var(--line);background:var(--paper);font-size:13px;padding:0}
+.dots button.ok{background:var(--okS);border-color:var(--ok);color:var(--ok)}
+.dots button.ng{background:var(--ngS);border-color:var(--shu);color:var(--shu)}
+.dots button.cur{outline:2px solid var(--ai)}
+.calc{margin-top:18px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.calc input{flex:1 1 220px;min-height:44px;border:1px solid var(--line);border-radius:10px;background:var(--paper);padding:0 12px;font-size:16px}
+.calc output{font-weight:700;font-size:18px;color:var(--ai);white-space:nowrap}
+.hint{font-size:13px;color:var(--sub);margin:6px 0 0}
+.note{margin-bottom:14px}
+.note h2{font-size:17px;margin:0 0 6px}
+.note ul{margin:0;padding-left:1.2em}
+.note li{margin:2px 0}
+.note a{font-size:14px;color:var(--ai)}
+h2.sec{font-size:20px;margin:6px 0 12px}
+table{border-collapse:collapse;width:100%;font-size:14px;background:var(--paper)}
+th,td{border:1px solid var(--line);padding:4px 6px;text-align:right;white-space:nowrap}
+th{background:var(--aiS);color:var(--ai)}
+.scroll{overflow-x:auto;border-radius:12px;border:1px solid var(--line);margin-bottom:20px}
+.links a{display:block;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--paper);margin-bottom:8px;color:var(--ink);text-decoration:none}
+.links a small{display:block;color:var(--sub)}
+.warn{margin:12px 0 0;padding:10px 12px;border-radius:10px;background:var(--ngS);font-size:15px}
+.warn b{color:var(--shu);margin-right:8px;font-size:13px}
+.rel{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 10px}
+.rel a{font-size:13px;padding:6px 10px;border-radius:999px;background:var(--aiS);color:var(--ai);text-decoration:none}
+.exl{margin-top:8px;font-size:14px;color:var(--sub)}
+.btn.sm{min-height:40px;font-size:14px;margin-top:10px;padding:0 12px}
+.chnav{display:flex;gap:6px;margin-bottom:14px;padding-bottom:4px}
+.chnav a{flex:none;min-width:44px;height:44px;display:grid;place-items:center;border-radius:10px;border:1px solid var(--line);background:var(--paper);color:var(--ai);font-weight:700;text-decoration:none}
+.lh{font-size:15px;margin:18px 0 8px;color:var(--ai)}
+.note{scroll-margin-top:12px}
+[hidden]{display:none!important}
+</style>
+
+<div id="v-practice">
+  <div class="bar">
+    <select id="filter" aria-label="出題範囲"></select>
+    <button class="btn" id="shuffle">シャッフル</button>
+    <span class="stat" id="stat"></span>
+  </div>
+  <article class="card" id="qcard"></article>
+  <div class="nav">
+    <button class="btn" id="prev">← 前の問題</button>
+    <button class="btn pri" id="next">次の問題 →</button>
+  </div>
+  <div class="dots" id="dots"></div>
+  <div class="calc">
+    <input id="calcIn" inputmode="decimal" placeholder="電卓：例 1.96*10/sqrt(25)" aria-label="電卓">
+    <output id="calcOut">= </output>
+  </div>
+  <p class="hint">電卓は + − * / ^ ( ) と sqrt(), exp(), log() が使えます。問題は教科書とブログの範囲からこのアプリ用に作ったオリジナルです。</p>
+</div>
+
+<div id="v-notes" hidden><h2 class="sec">要点ノート</h2><p class="hint" style="margin:-6px 0 10px">教科書の章立てに沿って、ブログ講座の内容をまとめ直しました。</p><nav class="chnav scroll" id="chnav" aria-label="章"></nav><div id="notes"></div></div>
+
+<div id="v-tables" hidden>
+  <h2 class="sec">標準正規分布表（上側確率 P(Z ≥ z)）</h2>
+  <div class="scroll"><table id="ztab"></table></div>
+  <h2 class="sec">t分布表（上側確率）</h2>
+  <div class="scroll"><table id="ttab"></table></div>
+  <h2 class="sec">よく使う z の値</h2>
+  <div class="scroll"><table><tr><th>有意水準</th><th>片側</th><th>両側</th></tr><tr><td>10%</td><td>1.282</td><td>1.645</td></tr><tr><td>5%</td><td>1.645</td><td>1.960</td></tr><tr><td>1%</td><td>2.326</td><td>2.576</td></tr></table></div>
+</div>
+
+<div id="v-links" hidden class="links">
+  <h2 class="sec">教材リンク</h2>
+  <a href="https://app.statisticsschool.com/practice/statistics/">青の統計学 問題演習（統計検定2級）<small>9カテゴリ・各20問の問題集。解説付き</small></a>
+  <a href="https://toketarou.com/cheatsheet/">【完全網羅】統計検定2級チートシート<small>とけたろうブログ</small></a>
+  <a href="https://qiita.com/DeepTama/items/113446e95add1d9d4877">これから学ぶ人向け「統計検定2級」チートシート<small>Qiita</small></a>
+  <div id="lecLinks"></div>
+</div>
+</section>
+
+<section class="memo" id="memo" aria-label="手書きメモ">
+<style>
+.tools{display:flex;gap:6px;align-items:center;padding:8px 10px;border-bottom:1px solid var(--line);flex-wrap:wrap;background:var(--paper)}
+.tools .lbl{font-size:13px;color:var(--sub);margin-right:auto;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:40%}
+.tb{min-width:44px;height:44px;border-radius:10px;border:1px solid transparent;background:none;display:grid;place-items:center;padding:0 8px;font-size:14px}
+.tb[aria-pressed=true]{background:var(--aiS);border-color:var(--ai)}
+.tb svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.sw{width:22px;height:22px;border-radius:50%;display:block}
+.sep{width:1px;height:28px;background:var(--line);margin:0 2px}
+.sheet{position:relative;overflow:hidden;background-color:var(--paper);background-image:linear-gradient(var(--grid2) 1px,transparent 1px),linear-gradient(90deg,var(--grid2) 1px,transparent 1px),linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:100px 100px,100px 100px,20px 20px,20px 20px}
+.sheet canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;display:block}
+.toast{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);background:var(--ink);color:var(--paper);padding:8px 14px;border-radius:999px;font-size:13px;opacity:0;transition:opacity .3s;pointer-events:none;white-space:nowrap}
+.toast.on{opacity:.92}
+</style>
+  <div class="tools">
+    <span class="lbl" id="memoLbl">メモ</span>
+    <button class="tb" data-tool="pen" aria-pressed="true" aria-label="ペン"><svg viewBox="0 0 24 24"><path d="M4 20l4-1 11-11-3-3L5 16z"/></svg></button>
+    <button class="tb" data-tool="eraser" aria-pressed="false" aria-label="消しゴム"><svg viewBox="0 0 24 24"><path d="M8 20h12M5 15l9-9 5 5-8 8H8z"/></svg></button>
+    <span class="sep"></span>
+    <button class="tb" data-color="ink" aria-pressed="true" aria-label="黒"><i class="sw" style="background:var(--ink)"></i></button>
+    <button class="tb" data-color="ai" aria-pressed="false" aria-label="青"><i class="sw" style="background:var(--ai)"></i></button>
+    <button class="tb" data-color="shu" aria-pressed="false" aria-label="赤"><i class="sw" style="background:var(--shu)"></i></button>
+    <button class="tb" id="size" aria-label="太さ">中</button>
+    <span class="sep"></span>
+    <button class="tb" id="undo" aria-label="元に戻す"><svg viewBox="0 0 24 24"><path d="M9 14L4 9l5-5M4 9h10a6 6 0 010 12h-3"/></svg></button>
+    <button class="tb" id="redo" aria-label="やり直し"><svg viewBox="0 0 24 24"><path d="M15 14l5-5-5-5M20 9H10a6 6 0 000 12h3"/></svg></button>
+    <button class="tb" id="clear" aria-label="全部消す">全消去</button>
+    <button class="tb" id="pencil" aria-pressed="false" aria-label="Apple Pencilだけで書く">✎のみ</button>
+    <button class="tb" id="full" aria-label="全画面"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+  </div>
+  <div class="sheet" id="sheet"><canvas id="cv"></canvas><div class="toast" id="toast"></div></div>
+</section>
+</main>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const store={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+
+// ブログ講座（とけたろう）第1〜17回
+const LEC=[null,
+['確率の和の法則と積の法則','probability'],['ベイズの定理と条件付き確率','bayes'],['確率変数と確率分布','variable'],['確率変数の期待値と分散','expectation'],['シグマ・共分散・相関係数','correlation'],['微分積分と連続型確率変数','integral'],['正規分布','normal_distribution'],['t分布','t_distribution'],['母平均の区間推定','interval_estimation'],['二項分布と母比率の区間推定','binomial'],['仮説検定','hypothesis'],['母比率の差の検定','population_proportion'],['カイ二乗分布','chi_square'],['F分布','f-distribution'],['母平均の差の検定（t検定）','t_test'],['分散分析（一元配置）','anova'],['単回帰分析','simple_regression']];
+const url=n=>'https://toketarou.com/'+LEC[n][1]+'/';
+
+/*CH-START*/
+// 教科書の章立て（PDF）を軸に、ブログ講座と重なる内容を1つにまとめた要点
+// [章タイトル, 教科書の開始ページ, 関連するブログ回, 要点, 混同しやすい点]
+const CH=[null,
+['データの整理と表現','p.1',[17],[
+ '度数分布表：階級・階級値（階級の真ん中）・度数・相対度数（度数÷総数）・累積度数',
+ 'ヒストグラムは「面積 ∝ 度数」。階級幅が違うときは、高さ＝度数÷階級幅（度数密度）',
+ '平均 x̄ = Σx / n。度数分布なら Σ(階級値×度数) / n',
+ 'メジアン：大きさ順で真ん中（偶数個なら中央2つの平均）。度数分布では Me = a + c×(n/2 − F)/f（a：メジアンを含む階級の下限、F：その手前までの累積度数、f：その階級の度数、c：階級幅）',
+ 'モード：最も多い値。度数分布なら度数最大の階級の階級値',
+ '分散 s² = Σ(x − x̄)²/n = (x²の平均) − x̄²、標準偏差 s = √s²',
+ '四分位範囲 Q3 − Q1、四分位偏差 (Q3 − Q1)/2、変動係数 = s ÷ x̄',
+ 'y = ax + b と変換すると：平均 a·x̄ + b、分散 a²s²、標準偏差 |a|s',
+ '2つの集団をまとめる：平均は人数で重み付け。分散は各集団の「x²の平均 = s² + x̄²」を人数で合わせてから全体平均²を引く'],
+ '記述統計の分散は n で割る。推定で使う不偏分散は n−1 で割る。問題文がどちらを求めているか確認する'],
+['確率','p.18',[1,2],[
+ '同様に確からしいとき P(E) = n(E) / n(S)（S：標本空間）',
+ '公理：0 ≤ P ≤ 1、P(S) = 1、排反な事象の確率は足せる',
+ '加法定理 P(A∪B) = P(A) + P(B) − P(A∩B)（排反なら最後の項が0）',
+ '3つの事象：P(A∪B∪C) = P(A)+P(B)+P(C) − P(A∩B) − P(B∩C) − P(A∩C) + P(A∩B∩C)（ベン図で確認）',
+ '余事象 P(Ā) = 1 − P(A)。「どちらでもない」P(Ā∩B̄) = 1 − P(A∪B)',
+ '条件付き確率 P(B|A) = P(A∩B)/P(A)、乗法定理 P(A∩B) = P(A)·P(B|A)',
+ '独立 ⇔ P(A∩B) = P(A)P(B)',
+ 'ベイズの定理 P(Aᵢ|B) = P(Aᵢ)P(B|Aᵢ) / Σ P(Aⱼ)P(B|Aⱼ)（事前確率 → 事後確率）'],
+ '「排反」と「独立」は別物。排反（同時に起きない）なら P(A∩B) = 0、独立なら P(A∩B) = P(A)P(B)。ベイズは原因ごとの「確率×起こりやすさ」を表に並べると迷わない'],
+['確率分布','p.31',[3,4,5,6],[
+ '離散型：P(X = xᵢ) = pᵢ、Σpᵢ = 1。連続型：P(a < X < b) = ∫f(x)dx、全体の積分 = 1',
+ '分布関数 F(x) = P(X ≤ x)、F′(x) = f(x)。中央値は F(c) = 1/2',
+ 'E(X) = Σxp（連続型は ∫x f(x)dx）、V(X) = E(X²) − {E(X)}²',
+ 'E(aX + b) = aE(X) + b、V(aX + b) = a²V(X)',
+ 'E(X + Y) = E(X) + E(Y)（独立でなくても成り立つ）',
+ 'V(X ± Y) = V(X) + V(Y) ± 2Cov(X, Y)。独立なら Cov = 0',
+ 'Cov(X, Y) = E(XY) − E(X)E(Y)、相関係数 ρ = Cov / (σx σy)',
+ '同時分布・周辺分布。確率変数の独立は「すべての値の組」で P(X=a, Y=b) = P(X=a)P(Y=b)',
+ '一様分布 [a, b]：E = (a+b)/2、V = (b−a)²/12'],
+ '定数 b は分散に影響しない。X − Y の分散も足し算（独立なら V(X) + V(Y)）。独立なら無相関だが、無相関でも独立とは限らない'],
+['二項分布とポアソン分布','p.51',[10],[
+ '二項分布 B(n, p)：P(X = x) = nCx pˣ qⁿ⁻ˣ（q = 1 − p）、E = np、V = npq',
+ 'ベルヌーイ分布（n = 1）：E = p、V = pq',
+ 'ポアソン分布 Po(λ)：P(X = x) = e^(−λ) λˣ / x!、E = V = λ',
+ 'n が大きく p が小さい（まれな現象）とき B(n, p) ≈ Po(np)',
+ 'n が大きいとき B(n, p) ≈ N(np, npq)（正規近似）',
+ '最頻値は P(X = x+1) / P(X = x) と 1 を比べて求める'],
+ 'p が小さい「まれな現象」はポアソン近似、n が大きく p がそこそこなら正規近似'],
+['正規分布','p.65',[7],[
+ 'N(μ, σ²)：f(x) = 1/(√(2π)σ) · e^(−(x−μ)²/(2σ²))。かっこの2番目は分散',
+ '標準化 Z = (X − μ)/σ ~ N(0, 1)。数表は上側確率 P(Z ≥ z)',
+ 'P(Z ≤ −z) = P(Z ≥ z)、P(Z ≤ z) = 1 − P(Z ≥ z)',
+ 'μ ± σ に約68%、μ ± 2σ に約95%、μ ± 3σ に約99.7%',
+ '独立なら aX + bY ~ N(aμ₁ + bμ₂, a²σ₁² + b²σ₂²)（再生性）',
+ '逆算：確率 → 数表で z → x = μ + zσ'],
+ '1.96（両側5%）、2.576（両側1%）、1.645（片側5%）、2.326（片側1%）は暗記'],
+['無作為抽出と標本分布','p.83',[8,13,14],[
+ '母集団と標本、復元抽出と非復元抽出。母数（μ, σ²）と統計量（x̄, U²）',
+ '標本平均 X̄：E = μ、V = σ²/n（標準誤差 σ/√n）',
+ '正規母集団なら X̄ ~ N(μ, σ²/n)。正規でなくても n が大きければ近似できる（中心極限定理）',
+ '大数の法則：n → ∞ で X̄ → μ',
+ '不偏分散 U² = Σ(X − X̄)²/(n − 1)、E(U²) = σ²',
+ 'χ²分布：ΣZᵢ² ~ χ²(n)、E = n、V = 2n。(n − 1)U²/σ² ~ χ²(n − 1)',
+ 't分布：(X̄ − μ)/(U/√n) ~ t(n − 1)。Z/√(χ²(m)/m) ~ t(m)',
+ 'F分布：(χ²₁/m)/(χ²₂/n) ~ F(m, n)、1/F ~ F(n, m)、t(m)² ~ F(1, m)'],
+ '「どの統計量 → どの分布 → 自由度」を3点セットで覚える'],
+['推定','p.101',[8,9,10,13],[
+ '点推定：μ → x̄、σ² → U²、p → p̂',
+ '良い推定量：不偏性 E(T) = θ／一致性（n → ∞ で θ に近づく）／有効性（不偏推定量の中で分散が最小）',
+ '最尤推定：尤度 L(θ) = Π f(xᵢ; θ) を最大にする（log をとって微分 = 0）。ベルヌーイの p̂ = 成功数/n、ポアソンの λ̂ = x̄、正規の μ̂ = x̄',
+ '母平均・σ既知：x̄ ± z·σ/√n（95% なら z = 1.96）',
+ '母平均・σ未知・正規：x̄ ± t_{α/2}(n − 1)·U/√n',
+ '母平均・大標本：x̄ ± z·U/√n',
+ '母比率：p̂ ± z√(p̂(1 − p̂)/n)',
+ '母分散：(n − 1)U²/χ²_{α/2}(n−1) ≤ σ² ≤ (n − 1)U²/χ²_{1−α/2}(n−1)',
+ '信頼区間の幅を半分にするには n を4倍にする'],
+ '95%信頼区間 = 同じ方法で何度も区間を作ると約95%が μ を含む。正規分布の σ² の最尤推定量は n で割る（不偏ではない）'],
+['検定','p.115',[11,12,14,15],[
+ '手順：H₀・H₁ を立てる → 有意水準 α → 検定統計量 → 棄却域 or P値で判定 → 結論',
+ '第1種の誤り（α）：正しい H₀ を棄却／第2種の誤り（β）：誤った H₀ を受容／検出力 = 1 − β',
+ '対立仮説が ≠ なら両側、> や < なら片側',
+ '母平均：z = (x̄ − μ₀)/(σ/√n)、σ未知なら t = (x̄ − μ₀)/(U/√n) ~ t(n − 1)',
+ '母比率：z = (p̂ − p₀)/√(p₀(1 − p₀)/n)',
+ '母分散：χ² = (n − 1)U²/σ₀² ~ χ²(n − 1)',
+ '平均の差・対応あり：差をとって1標本の t 検定（自由度 n − 1）',
+ '平均の差・大標本：z = (x̄ − ȳ)/√(U₁²/n₁ + U₂²/n₂)',
+ '平均の差・小標本・等分散：プール分散 U² = (SS₁ + SS₂)/(n₁ + n₂ − 2)、t(n₁ + n₂ − 2)。等分散を仮定しないならウェルチ',
+ '比率の差：プール比率 p̄ = (X₁ + X₂)/(n₁ + n₂) を使って z',
+ '等分散の検定：F = U₁²/U₂² ~ F(n₁ − 1, n₂ − 1)'],
+ '「棄却できない」は「H₀ が正しい」ではない。母比率の検定は分母に p₀、区間推定は p̂ を使う'],
+['カイ2乗検定','p.131',[13],[
+ '適合度検定：χ² = Σ(観測度数 − 期待度数)²/期待度数、期待度数 = n·pᵢ',
+ '適合度の自由度は k − 1（データから推定した母数があれば、その数だけさらに減る）',
+ '独立性の検定：期待度数 = 行の合計 × 列の合計 / 総数、自由度 (r − 1)(c − 1)',
+ 'どちらも右片側検定（ズレが大きいほど χ² が大きくなる）'],
+ '2×2 の分割表の自由度は 1'],
+['相関と回帰','p.140',[5,17],[
+ '散布図、共分散 sxy = Σ(x − x̄)(y − ȳ)/n、相関係数 r = sxy/(sx·sy)',
+ '計算用：r = (nΣxy − ΣxΣy) / √{(nΣx² − (Σx)²)(nΣy² − (Σy)²)}',
+ '−1 ≤ r ≤ 1。r > 0 正の相関、r < 0 負の相関、|r| = 1 完全相関、r = 0 無相関',
+ 'u = (x − a)/c、v = (y − b)/d と変換しても r は変わらない（c と d の符号が違うと符号だけ反転）',
+ '回帰直線 y = a + bx：b = sxy/sx²、a = ȳ − b·x̄。点 (x̄, ȳ) を必ず通る',
+ '決定係数 R² = 説明できる変動/総変動。単回帰では R² = r²',
+ '回帰係数の検定：t = b / SE(b) ~ t(n − 2)'],
+ '相関は因果ではない（擬相関に注意）。y を x で予測する直線と x を y で予測する直線は別物'],
+['補章：分散分析（一元配置）','教科書になし',[16],[
+ 'H₀：すべての群の母平均が等しい／H₁：少なくとも1つ違う',
+ '前提：独立・各群が正規分布・等分散',
+ 'S_T = S_B（群間）+ S_W（群内）、S_B = Σ nⱼ(x̄ⱼ − x̄)²',
+ '自由度：N − 1 = (m − 1) + (N − m)',
+ 'F = (S_B/(m − 1)) / (S_W/(N − m)) ~ F(m − 1, N − m)、右片側検定',
+ '2群なら等分散の t 検定と同じ結果（t² = F）'],
+ '群間平方和は各群のデータ数 nⱼ を掛け忘れやすい。どの群が違うかまではわからない']
+];
+/*CH-END*/
+
+// オリジナル問題：[章, 問題, 選択肢, 正解index, 解説, 関連ブログ回]
+const Q=[
+[1,'データ 2, 4, 6, 8, 10 の平均は6、分散は8。各データを2倍して3を足すと、平均と分散は？',['15, 16','15, 32','12, 19','15, 19'],1,'平均は 2×6+3=15。分散は 2²×8=32（+3 は分散に影響しない）。',17],
+[1,'度数分布で n=40。メジアンを含む階級は 160〜165、その手前までの累積度数は15、この階級の度数は10。メジアンは？',['162.5','161.5','163.0','160.5'],0,'Me = 160 + 5×(40/2 − 15)/10 = 160 + 2.5 = 162.5。',0],
+[1,'A組20人は平均50・分散16、B組30人は平均60・分散25。全体の分散は？',['20.5','21.4','41.0','45.4'],3,'全体平均 (1000+1800)/50=56。x²の平均：A 16+50²=2516、B 25+60²=3625。全体 (20×2516+30×3625)/50=3181.4。分散 3181.4−56²=45.4。',0],
+[1,'階級幅5で度数20の階級と、階級幅10で度数30の階級。ヒストグラムで柱が高いのは？',['幅10の階級','幅5の階級','同じ高さ','決められない'],1,'高さは度数密度＝度数÷階級幅。20/5=4 と 30/10=3 なので幅5の方が高い。',0],
+[1,'数学の標準偏差8・平均40、英語の標準偏差12・平均80。相対的なばらつき（変動係数）が大きいのは？',['数学','英語','同じ','比べられない'],0,'変動係数は 8/40=0.2 と 12/80=0.15。数学の方が大きい。',17],
+[2,'サイコロを2個投げる。目の和が4以下になる確率は？',['1/9','1/6','5/36','1/12'],1,'和2:1通り、和3:2通り、和4:3通りで計6通り。6/36=1/6。',1],
+[2,'コインを3回投げる。少なくとも1回表が出る確率は？',['3/8','1/2','7/8','3/4'],2,'余事象「3回とも裏」は(1/2)³=1/8。1−1/8=7/8。',1],
+[2,'P(A)=0.5、P(B)=0.4、P(A∩B)=0.2。A も B も起こらない確率は？',['0.1','0.3','0.7','0.2'],1,'P(A∪B)=0.5+0.4−0.2=0.7。どちらも起こらない確率は 1−0.7=0.3。',1],
+[2,'新聞A・B・Cの購読率が30%・25%・20%、A∩B 10%、B∩C 8%、A∩C 5%、3紙とも3%。少なくとも1紙を読む割合は？',['75%','52%','55%','58%'],2,'0.30+0.25+0.20−0.10−0.08−0.05+0.03=0.55。',0],
+[2,'有病率1%の病気。検査は病気の人の90%を陽性、健康な人の5%を陽性と判定する。陽性の人が病気である確率に最も近いのは？',['約90%','約50%','約15%','約1%'],2,'P(陽性)=0.01×0.9+0.99×0.05=0.0585。P(病気|陽性)=0.009/0.0585≈0.154。',2],
+[2,'工場Aが製品の60%を不良率2%で、工場Bが40%を不良率5%で作る。不良品がBで作られた確率は？',['2/5','5/8','1/2','3/8'],1,'A由来の不良 0.6×0.02=0.012、B由来 0.4×0.05=0.02。0.02/0.032=5/8。',2],
+[3,'X と Y は独立で P(X=1)=0.3、P(Y=1)=0.6。P(X=1, Y=1) は？',['0.9','0.3','0.18','0.6'],2,'独立なので積：0.3×0.6=0.18。',3],
+[3,'母集団 {1, 3, 5} から大きさ2の標本を復元抽出する。標本平均が3になる確率は？',['1/3','2/9','1/9','4/9'],0,'全9通りのうち (1,5),(5,1),(3,3) の3通り。3/9=1/3。',3],
+[3,'X は 0, 1, 2 をそれぞれ確率 0.2, 0.5, 0.3 でとる。V(X) は？',['1.1','0.61','0.49','1.7'],2,'E(X)=0.5+0.6=1.1、E(X²)=0.5+1.2=1.7。V=1.7−1.1²=0.49。',4],
+[3,'E(X)=3、V(X)=4 のとき、Y=2X−5 の期待値と分散は？',['E=1, V=8','E=1, V=16','E=6, V=3','E=1, V=11'],1,'E(Y)=2×3−5=1、V(Y)=2²×4=16（−5は分散に影響しない）。',4],
+[3,'V(X)=4、V(Y)=9、Cov(X,Y)=3 のとき、V(X+Y) は？',['13','16','19','25'],2,'V(X+Y)=V(X)+V(Y)+2Cov=4+9+6=19。',5],
+[3,'V(X)=4、V(Y)=9、Cov(X,Y)=3 のとき、相関係数は？',['0.5','0.25','0.75','1/3'],0,'ρ=3/(√4×√9)=3/6=0.5。',5],
+[3,'確率密度関数 f(x)=cx（0≤x≤2、それ以外は0）。E(X) は？',['1','4/3','2/3','3/2'],1,'∫₀²cx dx=2c=1 より c=1/2。E(X)=∫₀² x·x/2 dx=(1/2)(8/3)=4/3。',6],
+[3,'区間 [0, 6] の連続一様分布の分散は？',['3','6','12','2'],0,'(b−a)²/12=36/12=3。',6],
+[4,'X ~ B(10, 0.3) の期待値と分散は？',['E=3, V=2.1','E=3, V=0.21','E=0.3, V=2.1','E=3, V=3'],0,'E=np=3、V=np(1−p)=10×0.3×0.7=2.1。',10],
+[4,'ポアソン分布 Po(2) で P(X=0) に最も近いのは？',['0.271','0.135','0.050','0.368'],1,'P(X=0)=e^(−2)≈0.135。',0],
+[4,'不良率0.2%の製品を1000個調べる。不良品が1個以下である確率に最も近いのは？（ポアソン近似）',['0.135','0.271','0.406','0.594'],2,'λ=np=2。P(X≤1)=e^(−2)(1+2)=3e^(−2)≈0.406。',0],
+[4,'ポアソン分布 Po(λ) について正しいものは？',['E=λ、V=λ²','E=V=λ','E=1/λ、V=1/λ²','E=λ、V=√λ'],1,'ポアソン分布は期待値も分散も λ。',0],
+[5,'X ~ N(50, 10²) のとき P(X ≥ 70) に最も近いのは？',['0.1587','0.0228','0.0013','0.0456'],1,'Z=(70−50)/10=2.0。P(Z≥2.0)=0.0228。',7],
+[5,'X ~ N(10, 9)、Y ~ N(5, 16) が独立のとき、X−Y の分布は？',['N(5, 7)','N(15, 25)','N(5, 25)','N(5, 5)'],2,'期待値は差 10−5=5、分散は和 9+16=25。',7],
+[5,'X ~ N(μ, σ²) で、μ−2σ ≤ X ≤ μ+2σ となる確率に最も近いのは？',['68%','95%','99.7%','90%'],1,'P(|Z|≤2)=1−2×0.0228≈0.954。約95%。',7],
+[6,'平均50・標準偏差10の母集団から n=100 の標本。P(X̄ ≥ 52) に最も近いのは？',['0.4207','0.1587','0.0228','0.0013'],2,'X̄ の標準偏差は 10/√100=1。Z=(52−50)/1=2.0。P(Z≥2)=0.0228。',9],
+[6,'データ 2, 4, 6, 8 の不偏分散は？',['5','20/3','20','4'],1,'平均5、偏差平方和 9+1+1+9=20。n−1=3 で割って 20/3≈6.67。',8],
+[6,'t分布について正しいものは？',['自由度が小さいほど裾が薄い','左右非対称である','自由度を大きくすると標準正規分布に近づく','分散は常に1である'],2,'t分布は左右対称で正規分布より裾が厚く、自由度→∞で N(0,1) に一致する。',8],
+[6,'F分布の下側5%点 F₀.₉₅(5, 10) と等しいのは？',['F₀.₀₅(5, 10)','1/F₀.₀₅(5, 10)','1/F₀.₀₅(10, 5)','F₀.₀₅(10, 5)'],2,'逆数をとると自由度が入れ替わる：F₁₋α(m,n)=1/Fα(n,m)。',14],
+[7,'母標準偏差 σ=10 の正規母集団から n=25、x̄=60。母平均の95%信頼区間は？',['[58.04, 61.96]','[56.08, 63.92]','[54.85, 65.15]','[40.4, 79.6]'],1,'σ/√n=10/5=2。60±1.96×2=60±3.92。',9],
+[7,'正規母集団から n=16、x̄=20、U=4（不偏分散の平方根）。母平均の95%信頼区間は？（t₀.₀₂₅(15)=2.131）',['[18.04, 21.96]','[17.869, 22.131]','[11.48, 28.52]','[17.88, 22.12]'],1,'σ未知なのでt分布。U/√n=4/4=1。20±2.131。',9],
+[7,'n=400 の調査で標本比率 0.2。母比率の95%信頼区間に最も近いのは？',['[0.180, 0.220]','[0.161, 0.239]','[0.122, 0.278]','[0.196, 0.204]'],1,'√(0.2×0.8/400)=0.02。0.2±1.96×0.02=0.2±0.039。',10],
+[7,'コインを10回投げて表が3回。表が出る確率 p の最尤推定値は？',['0.5','0.3','0.33','0.7'],1,'L(p)=p³(1−p)⁷ を最大にすると p̂=3/10=0.3（成功数/n）。',0],
+[7,'信頼区間の幅を半分にしたい。標本の大きさ n を何倍にすればよい？',['2倍','√2倍','4倍','8倍'],2,'幅は 1/√n に比例するので、半分にするには n を4倍にする。',9],
+[8,'第一種の過誤とは？',['H₀が誤りなのに受容すること','H₀が正しいのに棄却すること','H₁が正しいのに棄却すること','検出力のこと'],1,'第一種の過誤は正しいH₀を棄却すること。確率は有意水準α。',11],
+[8,'H₀: μ=100、σ=15（既知）、n=36、x̄=105。両側5%で検定すると？',['Z=2.0 で棄却','Z=2.0 で受容','Z=0.33 で受容','Z=1.2 で受容'],0,'Z=(105−100)/(15/6)=5/2.5=2.0。|Z|>1.96 なので棄却。',11],
+[8,'H₀: p=0.5、n=100 で標本比率 0.6。検定統計量 Z は？',['1.0','2.0','2.5','0.2'],1,'Z=(0.6−0.5)/√(0.5×0.5/100)=0.1/0.05=2.0。',12],
+[8,'2群で 100人中30人、100人中20人が該当。プールした比率 p̄ は？',['0.20','0.25','0.30','0.50'],1,'p̄=(30+20)/(100+100)=0.25。',12],
+[8,'正規母集団から n=11、不偏分散 U²=20。H₀: σ²=10 の検定統計量は？',['20（自由度10）','22（自由度11）','2（自由度10）','10（自由度11）'],0,'(n−1)U²/σ₀²=10×20/10=20、自由度 n−1=10。',13],
+[8,'n₁=11 で U₁²=30、n₂=16 で U₂²=12。等分散の検定統計量と自由度は？',['2.5, (10, 15)','2.5, (11, 16)','0.4, (15, 10)','18, (10, 15)'],0,'大きい方を分子に：30/12=2.5。自由度 (n₁−1, n₂−1)=(10, 15)。',14],
+[8,'同じ10人の薬の投与前後の血圧を比べる。用いる検定と自由度は？',['対応ありt検定・自由度9','等分散t検定・自由度18','z検定','対応ありt検定・自由度10'],0,'同じ人の前後比較は対応あり。差の1標本t検定で自由度 n−1=9。',15],
+[8,'n₁=8、n₂=10、偏差平方和がそれぞれ70と90。プールした分散 U² は？',['8','10','160/17','9'],1,'U²=(70+90)/(8+10−2)=160/16=10。',15],
+[9,'3行4列の分割表で独立性の検定をする。自由度は？',['12','11','7','6'],3,'(3−1)×(4−1)=6。',13],
+[9,'2×2の分割表で、ある行の合計60、ある列の合計50、総数100。そのセルの期待度数は？',['25','30','50','60'],1,'期待度数＝行計×列計/総数＝60×50/100=30。',13],
+[9,'サイコロを120回投げて目の出方の偏りを適合度検定する。期待度数と自由度は？',['20、自由度5','20、自由度6','120、自由度5','6、自由度5'],0,'期待度数は 120×1/6=20。区分は6つなので自由度 6−1=5。',13],
+[10,'x と y の相関係数が 0.6。u=2x+3、v=−y に変換したとき u と v の相関係数は？',['0.6','−0.6','1.2','−1.2'],1,'一次変換で |r| は変わらない。係数の符号が逆（2 と −1）なので符号が反転して −0.6。',5],
+[10,'sxy=12、sx²=4、x̄=3、ȳ=10。回帰直線 y=a+bx は？',['y=1+3x','y=3+x','y=10+3x','y=−2+4x'],0,'b=12/4=3、a=10−3×3=1。',17],
+[10,'単回帰で相関係数 r=0.8。決定係数は？',['0.8','0.64','0.89','0.36'],1,'単回帰では R²=r²=0.64。',17],
+[10,'n=20 の単回帰で、傾き b=2.4、標準誤差 0.8。H₀: β=0 の t値と自由度は？',['3.0, 自由度18','3.0, 自由度19','1.92, 自由度18','0.33, 自由度18'],0,'t=2.4/0.8=3.0、自由度 n−2=18。',17],
+[11,'4群・各5データの一元配置分散分析。F統計量の自由度は？',['(4, 20)','(3, 16)','(3, 19)','(4, 16)'],1,'群間 m−1=3、群内 N−m=20−4=16。',16],
+[11,'3群・合計15データ。S_B=60、S_W=80 のとき F値は？',['0.75','4.5','2.25','9'],1,'MS_B=60/2=30、MS_W=80/12≈6.67。F=30/6.67=4.5。',16]
+];
+const chName=c=>(c===11?'補章':'第'+c+'章')+' '+CH[c][0];
+
+// ---- 演習 ----
+let rec=store.get('s2rec2',{}); // 問題index -> 'ok'|'ng'
+let order=Q.map((_,i)=>i), list=[], pos=0, answered=null;
+const fsel=$('#filter');
+fsel.innerHTML='<option value="all">すべての問題（'+Q.length+'問）</option><option value="ng">間違えた問題</option><option value="new">未回答の問題</option>'+CH.slice(1).map((c,i)=>'<option value="'+(i+1)+'">'+chName(i+1)+'（'+Q.filter(q=>q[0]===i+1).length+'問）</option>').join('');
+fsel.value=store.get('s2filter2','all');
+if(!fsel.value)fsel.value='all';
+function statText(){const ok=Object.values(rec).filter(v=>v==='ok').length;$('#stat').textContent='正解 '+ok+' / 回答 '+Object.keys(rec).length+' / 全'+Q.length+'問'}
+function build(){
+  const f=fsel.value;
+  list=order.filter(i=>f==='all'||(f==='ng'?rec[i]==='ng':f==='new'?!rec[i]:Q[i][0]==+f));
+  if(pos>=list.length)pos=0;
+  render();
+}
+function render(){
+  statText();
+  const card=$('#qcard');
+  if(!list.length){card.innerHTML='<p class="q">この範囲の問題はありません。</p>';$('#dots').innerHTML='';setMemo('free','自由メモ');return}
+  const id=list[pos],[c,q,ch]=Q[id];
+  answered=null;
+  card.innerHTML='<div class="lec">'+chName(c)+'　·　'+(pos+1)+' / '+list.length+'</div><p class="q">'+q+'</p><div class="ch">'+ch.map((x,i)=>'<button data-i="'+i+'"><b>'+'ABCD'[i]+'</b><span>'+x+'</span></button>').join('')+'</div><div class="ex" id="ex"></div>';
+  $('#dots').innerHTML=list.map((qid,i)=>'<button class="'+(rec[qid]||'')+(i===pos?' cur':'')+'" data-p="'+i+'" aria-label="問題'+(i+1)+'">'+(i+1)+'</button>').join('');
+  setMemo('p'+id,chName(c)+'のメモ（問題ごとに保存）');
+}
+$('#qcard').addEventListener('click',ev=>{
+  const b=ev.target.closest('.ch button'); if(!b||answered!==null)return;
+  const id=list[pos],[c,,,a,e,l]=Q[id],i=+b.dataset.i; answered=i;
+  const good=i===a; rec[id]=good?'ok':'ng'; store.set('s2rec2',rec);
+  document.querySelectorAll('.ch button').forEach((x,j)=>{if(j===a)x.classList.add('ok');else if(j===i)x.classList.add('ng')});
+  const ex=$('#ex'); ex.classList.add('show');
+  ex.innerHTML='<h3 class="'+(good?'ok':'ng')+'">'+(good?'正解！':'不正解。正解は '+'ABCD'[a])+'</h3><div>'+e+'</div><div class="exl">教科書 '+chName(c)+'（'+CH[c][1]+'〜）'+(l?'　·　<a href="'+url(l)+'">ブログ第'+l+'回「'+LEC[l][0]+'」→</a>':'')+'</div><button class="btn sm" data-goto="'+c+'">この章の要点を見る</button>';
+  statText();
+  const d=document.querySelector('.dots button[data-p="'+pos+'"]'); if(d)d.className=rec[id]+' cur';
+});
+$('#qcard').addEventListener('click',ev=>{const g=ev.target.closest('[data-goto]');if(g)showView('notes','ch'+g.dataset.goto)});
+$('#dots').addEventListener('click',ev=>{const b=ev.target.closest('button');if(b){pos=+b.dataset.p;render()}});
+$('#prev').onclick=()=>{if(list.length){pos=(pos-1+list.length)%list.length;render()}};
+$('#next').onclick=()=>{if(list.length){pos=(pos+1)%list.length;render()}};
+fsel.onchange=()=>{store.set('s2filter2',fsel.value);pos=0;build()};
+$('#shuffle').onclick=()=>{for(let i=order.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[order[i],order[j]]=[order[j],order[i]]}pos=0;build()};
+
+// 電卓
+$('#calcIn').addEventListener('input',ev=>{
+  const s=ev.target.value.trim(), o=$('#calcOut');
+  if(!s){o.textContent='= ';return}
+  if(!/^[\d\s+\-*/^().,a-z√]*$/i.test(s)){o.textContent='= ?';return}
+  const t=s.replace(/√/g,'sqrt').replace(/\^/g,'**').replace(/,/g,'.');
+  const w=t.match(/[a-z]+/gi)||[];
+  if(w.some(x=>!['sqrt','exp','log','pi'].includes(x.toLowerCase()))){o.textContent='= ?';return}
+  try{const v=Function('sqrt','exp','log','pi','"use strict";return('+t.toLowerCase()+')')(Math.sqrt,Math.exp,Math.log,Math.PI);o.textContent=Number.isFinite(v)?'= '+(+v.toPrecision(10)):'= ?'}catch(e){o.textContent='= ?'}
+});
+
+// ---- 要点ノート・リンク ----
+$('#chnav').innerHTML=CH.slice(1).map((c,i)=>'<a href="#ch'+(i+1)+'">'+(i+1===11?'補':(i+1))+'</a>').join('');
+$('#notes').innerHTML=CH.slice(1).map((c,i)=>{const n=i+1;const cnt=Q.filter(q=>q[0]===n).length;return '<div class="card note" id="ch'+n+'"><div class="lec">'+(n===11?'補章':'第'+n+'章')+'　·　教科書 '+c[1]+(c[1].startsWith('p.')?'〜':'')+'</div><h2>'+c[0]+'</h2><ul>'+c[3].map(x=>'<li>'+x+'</li>').join('')+'</ul><p class="warn"><b>混同注意</b>'+c[4]+'</p><div class="rel">'+c[2].map(l=>'<a href="'+url(l)+'">ブログ第'+l+'回 '+LEC[l][0]+'</a>').join('')+'</div><button class="btn sm" data-practice="'+n+'">この章の問題を解く（'+cnt+'問）</button></div>'}).join('');
+$('#notes').addEventListener('click',ev=>{const b=ev.target.closest('[data-practice]');if(!b)return;fsel.value=b.dataset.practice;store.set('s2filter2',fsel.value);pos=0;showView('practice');build()});
+$('#chnav').addEventListener('click',ev=>{const a=ev.target.closest('a');if(!a)return;ev.preventDefault();const t=document.getElementById(a.getAttribute('href').slice(1));if(t)t.scrollIntoView({behavior:'smooth',block:'start'})});
+$('#lecLinks').innerHTML=CH.slice(1).map((c,i)=>'<h3 class="lh">'+chName(i+1)+'</h3>'+c[2].map(l=>'<a href="'+url(l)+'">第'+l+'回 '+LEC[l][0]+'<small>とけたろうブログ</small></a>').join('')).join('');
+let zh='<tr><th>z</th>'+[...Array(10)].map((_,j)=>'<th>.0'+j+'</th>').join('')+'</tr>';
+for(let r=0;r<=30;r++){zh+='<tr><th>'+(r/10).toFixed(1)+'</th>'+[...Array(10)].map((_,j)=>'<td>'+upper(r/10+j/100).toFixed(4)+'</td>').join('')+'</tr>'}
+$('#ztab').innerHTML=zh;
+const T=[[1,6.314,12.706,31.821,63.657],[2,2.920,4.303,6.965,9.925],[3,2.353,3.182,4.541,5.841],[4,2.132,2.776,3.747,4.604],[5,2.015,2.571,3.365,4.032],[6,1.943,2.447,3.143,3.707],[7,1.895,2.365,2.998,3.499],[8,1.860,2.306,2.896,3.355],[9,1.833,2.262,2.821,3.250],[10,1.812,2.228,2.764,3.169],[11,1.796,2.201,2.718,3.106],[12,1.782,2.179,2.681,3.055],[13,1.771,2.160,2.650,3.012],[14,1.761,2.145,2.624,2.977],[15,1.753,2.131,2.602,2.947],[16,1.746,2.120,2.583,2.921],[17,1.740,2.110,2.567,2.898],[18,1.734,2.101,2.552,2.878],[19,1.729,2.093,2.539,2.861],[20,1.725,2.086,2.528,2.845],[21,1.721,2.080,2.518,2.831],[22,1.717,2.074,2.508,2.819],[23,1.714,2.069,2.500,2.807],[24,1.711,2.064,2.492,2.797],[25,1.708,2.060,2.485,2.787],[26,1.706,2.056,2.479,2.779],[27,1.703,2.052,2.473,2.771],[28,1.701,2.048,2.467,2.763],[29,1.699,2.045,2.462,2.756],[30,1.697,2.042,2.457,2.750],[40,1.684,2.021,2.423,2.704],[60,1.671,2.000,2.390,2.660],[120,1.658,1.980,2.358,2.617],['∞',1.645,1.960,2.326,2.576]];
+$('#ttab').innerHTML='<tr><th>自由度</th><th>0.05</th><th>0.025</th><th>0.01</th><th>0.005</th></tr>'+T.map(r=>'<tr><th>'+r[0]+'</th>'+r.slice(1).map(v=>'<td>'+v.toFixed(3)+'</td>').join('')+'</tr>').join('');
+
+function showView(v,anchor){
+  document.querySelectorAll('.tabs button').forEach(x=>x.setAttribute('aria-selected',x.dataset.v===v));
+  ['practice','notes','tables','links'].forEach(n=>$('#v-'+n).hidden=n!==v);
+  if(v==='practice')render(); else setMemo('free','自由メモ（どのタブでも共通）');
+  $('#left').scrollTop=0;window.scrollTo(0,0);
+  if(anchor){const t=document.getElementById(anchor);if(t)requestAnimationFrame(()=>t.scrollIntoView({block:'start'}))}
+}
+document.querySelector('.tabs').addEventListener('click',ev=>{const b=ev.target.closest('button');if(b)showView(b.dataset.v)});
+
+// ---- 手書きメモ ----
+const cv=$('#cv'),sheet=$('#sheet'),ctx=cv.getContext('2d');
+let key='free',strokes=[],undoS=[],redoS=[],cur=null,tool='pen',color='ink',sizes=[[1.4,'細'],[2.4,'中'],[4,'太']],si=1,pencilOnly=store.get('s2pencil',false),saveT;
+$('#pencil').setAttribute('aria-pressed',pencilOnly);
+const colorOf=c=>getComputedStyle(document.documentElement).getPropertyValue('--'+c).trim()||'#000';
+function resolve(c){const p=document.createElement('i');p.style.color='var(--'+c+')';document.body.appendChild(p);const v=getComputedStyle(p).color;p.remove();return v}
+let pal={};function refreshPal(){pal={ink:resolve('ink'),ai:resolve('ai'),shu:resolve('shu')}}
+function setMemo(k,label){
+  if(cur)endStroke();
+  key=k;$('#memoLbl').textContent=label;
+  strokes=store.get('s2memo:'+k,[]);undoS=[];redoS=[];draw();
+}
+function save(){clearTimeout(saveT);saveT=setTimeout(()=>store.set('s2memo:'+key,strokes),300)}
+function fit(){const r=sheet.getBoundingClientRect(),d=window.devicePixelRatio||1;cv.width=Math.round(r.width*d);cv.height=Math.round(r.height*d);ctx.setTransform(d,0,0,d,0,0);draw()}
+function seg(s,a,b,c){ // draw from mid(a,b) to mid(b,c) via b
+  ctx.beginPath();ctx.moveTo((a[0]+b[0])/2,(a[1]+b[1])/2);ctx.quadraticCurveTo(b[0],b[1],(b[0]+c[0])/2,(b[1]+c[1])/2);
+  ctx.lineWidth=s.w*(0.45+b[2]*1.1);ctx.stroke();
+}
+function drawStroke(s){
+  const p=s.p;ctx.strokeStyle=pal[s.c]||pal.ink;ctx.fillStyle=ctx.strokeStyle;ctx.lineCap='round';ctx.lineJoin='round';
+  if(p.length<3){ctx.beginPath();ctx.arc(p[0][0],p[0][1],s.w*(0.45+p[0][2]*1.1)/2,0,7);ctx.fill();if(p.length===2){ctx.beginPath();ctx.moveTo(p[0][0],p[0][1]);ctx.lineTo(p[1][0],p[1][1]);ctx.lineWidth=s.w;ctx.stroke()}return}
+  ctx.beginPath();ctx.moveTo(p[0][0],p[0][1]);ctx.lineTo((p[0][0]+p[1][0])/2,(p[0][1]+p[1][1])/2);ctx.lineWidth=s.w*(0.45+p[0][2]*1.1);ctx.stroke();
+  for(let i=1;i<p.length-1;i++)seg(s,p[i-1],p[i],p[i+1]);
+  const a=p[p.length-2],b=p[p.length-1];ctx.beginPath();ctx.moveTo((a[0]+b[0])/2,(a[1]+b[1])/2);ctx.lineTo(b[0],b[1]);ctx.stroke();
+}
+function draw(){ctx.clearRect(0,0,cv.width,cv.height);strokes.forEach(drawStroke);if(cur)drawStroke(cur)}
+const pt=e=>{const r=cv.getBoundingClientRect();const pr=e.pointerType==='pen'?(e.pressure||0.5):0.5;return[+(e.clientX-r.left).toFixed(1),+(e.clientY-r.top).toFixed(1),+pr.toFixed(2)]};
+function snap(){undoS.push(strokes.slice());if(undoS.length>100)undoS.shift();redoS=[]}
+function eraseAt(p){const r=12,n=strokes.filter(s=>!s.p.some(q=>Math.hypot(q[0]-p[0],q[1]-p[1])<r+s.w));if(n.length!==strokes.length){strokes=n;draw();save()}}
+let activeId=null;
+cv.addEventListener('pointerdown',e=>{
+  if(e.pointerType==='pen'&&!pencilOnly){pencilOnly=true;store.set('s2pencil',true);$('#pencil').setAttribute('aria-pressed','true');toast('Apple Pencilを検出：指では書かないモードにしました')}
+  if(pencilOnly&&e.pointerType==='touch')return;
+  if(activeId!==null)return;
+  activeId=e.pointerId;cv.setPointerCapture(e.pointerId);e.preventDefault();
+  snap();
+  const p=pt(e);
+  if(tool==='eraser'||e.buttons===32){cur=null;eraseAt(p);return}
+  cur={c:color,w:sizes[si][0],p:[p]};draw();
+});
+cv.addEventListener('pointermove',e=>{
+  if(e.pointerId!==activeId)return;e.preventDefault();
+  const evs=e.getCoalescedEvents?e.getCoalescedEvents():[e];
+  if(!cur){evs.forEach(x=>eraseAt(pt(x)));return}
+  evs.forEach(x=>{const p=pt(x),l=cur.p[cur.p.length-1];if(Math.hypot(p[0]-l[0],p[1]-l[1])>0.8)cur.p.push(p)});
+  draw();
+});
+function endStroke(){if(cur){strokes.push(cur);cur=null;draw();save()}activeId=null}
+cv.addEventListener('pointerup',e=>{if(e.pointerId===activeId)endStroke()});
+cv.addEventListener('pointercancel',e=>{if(e.pointerId===activeId)endStroke()});
+cv.addEventListener('touchstart',e=>{if(!pencilOnly||[...e.touches].some(t=>t.touchType==='stylus'))e.preventDefault()},{passive:false});
+
+document.querySelectorAll('[data-tool]').forEach(b=>b.onclick=()=>{tool=b.dataset.tool;document.querySelectorAll('[data-tool]').forEach(x=>x.setAttribute('aria-pressed',x===b))});
+document.querySelectorAll('[data-color]').forEach(b=>b.onclick=()=>{color=b.dataset.color;tool='pen';document.querySelectorAll('[data-color]').forEach(x=>x.setAttribute('aria-pressed',x===b));document.querySelectorAll('[data-tool]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.tool==='pen'))});
+$('#size').onclick=()=>{si=(si+1)%3;$('#size').textContent=sizes[si][1]};
+$('#undo').onclick=()=>{if(undoS.length){redoS.push(strokes);strokes=undoS.pop();draw();save()}};
+$('#redo').onclick=()=>{if(redoS.length){undoS.push(strokes);strokes=redoS.pop();draw();save()}};
+let clearArm=0;
+$('#clear').onclick=()=>{if(!strokes.length)return;if(Date.now()-clearArm<2500){snap();strokes=[];draw();save();$('#clear').textContent='全消去';clearArm=0;toast('消しました（元に戻すで復元できます）')}else{clearArm=Date.now();$('#clear').textContent='もう一度';setTimeout(()=>{$('#clear').textContent='全消去'},2500)}};
+$('#pencil').onclick=()=>{pencilOnly=!pencilOnly;store.set('s2pencil',pencilOnly);$('#pencil').setAttribute('aria-pressed',pencilOnly);toast(pencilOnly?'Apple Pencilだけで書きます（指はスクロール）':'指でも書けます')};
+$('#full').onclick=()=>{$('#memo').classList.toggle('full');requestAnimationFrame(fit)};
+document.addEventListener('keydown',e=>{if((e.metaKey||e.ctrlKey)&&e.key==='z'){e.preventDefault();(e.shiftKey?$('#redo'):$('#undo')).click()}});
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove('on'),2200)}
+
+refreshPal();
+const sheetRO=new ResizeObserver(fit);sheetRO.observe(sheet);
+const themeMO=new MutationObserver(()=>{refreshPal();draw()});themeMO.observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+try{matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{refreshPal();draw()})}catch(e){}
+build();
+}
+</script>
+<script>if('serviceWorker' in navigator){window.addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{});});}</script>
+</body>
+</html>
