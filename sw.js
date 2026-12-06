@@ -1,5 +1,5 @@
-/* アプリを更新したら VERSION を上げる（端末側のキャッシュが入れ替わる） */
-const VERSION='v2';
+/* オンライン時は常に最新を取得。VERSION を上げると古いキャッシュが消える */
+const VERSION='v3';
 const APP_CACHE='stats2-app-'+VERSION;
 const FONT_CACHE='stats2-fonts';
 const APP_FILES=['./','./index.html','./manifest.webmanifest','./icon-180.png','./icon-192.png','./icon-512.png'];
@@ -26,9 +26,9 @@ self.addEventListener('fetch',e=>{
     return;
   }
   if(url.origin!==location.origin)return;
-  e.respondWith(caches.match(req,{ignoreSearch:true}).then(hit=>{
-    if(hit)return hit;
-    if(req.mode==='navigate')return caches.match('./index.html');
-    return fetch(req);
-  }));
+  /* 自サイトのファイル：オンラインなら常に最新を取得してキャッシュを更新、オフラインならキャッシュ */
+  e.respondWith(fetch(url.href,{cache:'no-cache'}).then(r=>{
+    if(r.ok){const cp=r.clone();caches.open(APP_CACHE).then(c=>c.put(req,cp));}
+    return r;
+  }).catch(()=>caches.match(req,{ignoreSearch:true}).then(hit=>hit||(req.mode==='navigate'?caches.match('./index.html'):Response.error()))));
 });
