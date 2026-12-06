@@ -1,5 +1,5 @@
 /* アプリを更新したら VERSION を上げる（端末側のキャッシュが入れ替わる） */
-const VERSION='v1';
+const VERSION='v2';
 const APP_CACHE='stats2-app-'+VERSION;
 const FONT_CACHE='stats2-fonts';
 const APP_FILES=['./','./index.html','./manifest.webmanifest','./icon-180.png','./icon-192.png','./icon-512.png'];
