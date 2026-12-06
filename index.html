@@ -115,6 +115,16 @@ table.sym{border-collapse:collapse;font-size:14px;margin:4px 0 8px;width:auto;ba
 .sum{margin-top:18px;padding-top:4px;border-top:1px solid var(--line)}
 .trap{margin:6px 0 0;padding:10px 12px 10px 2em;border-radius:10px;background:var(--ngS);font-size:15px}
 .trap li{margin:3px 0}
+.fig{margin:10px 0 14px;padding:10px 8px 8px;border-radius:12px;background:var(--bg);border:1px solid var(--line)}
+.fig svg{display:block;width:100%;max-width:560px;height:auto;margin:0 auto;overflow:visible}
+.fig figcaption{font-size:13px;color:var(--sub);text-align:center;margin-top:4px}
+.fig text{font-family:inherit}
+.fig .tx{fill:var(--ink);font-size:11px}.fig .ts{fill:var(--sub);font-size:10px}.fig .ta{fill:var(--ai);font-size:11px;font-weight:700}.fig .tr{fill:var(--shu);font-size:11px;font-weight:700}
+.fig .ln{stroke:var(--ink);stroke-width:1.2;fill:none}.fig .la{stroke:var(--ai);stroke-width:2.2;fill:none}.fig .lr{stroke:var(--shu);stroke-width:2;fill:none}
+.fig .lk{stroke:var(--sub);stroke-width:1;stroke-dasharray:3 3;fill:none}.fig .lk2{stroke:var(--ink);stroke-width:1.6;fill:none}.fig .dash{stroke-dasharray:5 4}
+.fig .fs{fill:var(--aiS)}.fig .fa{fill:var(--ai);fill-opacity:.22}.fig .fb{fill:var(--ai);fill-opacity:.14}.fig .fr{fill:var(--shu);fill-opacity:.32}.fig .fa0{fill:var(--ai);fill-opacity:.07}
+.fig .fr0{fill:none;stroke:var(--grid2)}.fig .bx{stroke:var(--ai);stroke-width:1.2}
+.fig .dot,.fig .da{fill:var(--ai)}.fig .dr{fill:var(--shu)}.fig .dk2{fill:var(--ink)}.fig .tri{fill:var(--shu)}.fig .ring{fill:none;stroke:var(--ai);stroke-width:2}.fig .arh{fill:var(--shu)}
 .rel{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 10px}
 .rel a{font-size:13px;padding:6px 10px;border-radius:999px;background:var(--aiS);color:var(--ai);text-decoration:none}
 .exl{margin-top:8px;font-size:14px;color:var(--sub)}
@@ -200,6 +210,7 @@ table.sym{border-collapse:collapse;font-size:14px;margin:4px 0 8px;width:auto;ba
 </main>
 
 <script src="lessons.js"></script>
+<script src="figures.js"></script>
 <script>
 {
 const $=s=>document.querySelector(s);
@@ -434,9 +445,10 @@ $('#calcIn').addEventListener('input',ev=>{
 // ---- 要点ノート・リンク ----
 $('#chnav').innerHTML=CH.slice(1).map((c,i)=>'<a href="#ch'+(i+1)+'">'+(i+1===11?'補':(i+1))+'</a>').join('');
 const lessonHTML=n=>{const L=(window.LS||{})[n];if(!L)return '';
-  return '<p class="why">'+L.why+'</p><div class="ls">'+L.sec.map(x=>'<h3>'+x.h+'</h3><p>'+x.p+'</p>'+(x.f?'<div class="fm">'+x.f+'</div>':'')+(x.sym?'<table class="sym">'+x.sym.map(r=>'<tr><th>'+r[0]+'</th><td>'+r[1]+'</td></tr>').join('')+'</table>':'')).join('')
+  return '<p class="why">'+L.why+'</p><div class="ls">'+L.sec.map((x,si)=>'<h3>'+x.h+'</h3><p>'+x.p+'</p>'+(x.f?'<div class="fm">'+x.f+'</div>':'')+(x.sym?'<table class="sym">'+x.sym.map(r=>'<tr><th>'+r[0]+'</th><td>'+r[1]+'</td></tr>').join('')+'</table>':'')+(((window.FIG||{})[n]||{})[si]||'')).join('')
   +'<h3>例題（まず自分で解いてから開く）</h3>'+L.ex.map((e,i)=>'<div class="exq"><div class="t">例題'+(i+1)+'</div><p>'+e.q+'</p><details><summary>解き方を見る</summary><div class="a">'+e.a+'</div></details></div>').join('')
   +'<h3>つまずきポイント</h3><ul class="trap">'+L.trap.map(t=>'<li>'+t+'</li>').join('')+'</ul></div>'};
+$('#notes').insertAdjacentHTML('beforebegin',window.FIGDEFS||'');
 $('#notes').innerHTML=CH.slice(1).map((c,i)=>{const n=i+1;const cnt=Q.filter(q=>q[0]===n).length;return '<div class="card note" id="ch'+n+'"><div class="lec">'+(n===11?'補章':'第'+n+'章')+'　·　教科書 '+c[1]+(c[1].startsWith('p.')?'〜':'')+'</div><h2>'+c[0]+'</h2>'+lessonHTML(n)+'<div class="sum"><h3 style="font-size:16px;margin:12px 0 6px">公式まとめ（復習用）</h3><ul>'+c[3].map(x=>'<li>'+x+'</li>').join('')+'</ul><p class="warn"><b>混同注意</b>'+c[4]+'</p></div><p class="hint">もっと読みたいとき（任意）</p><div class="rel" style="margin-top:4px">'+c[2].map(l=>'<a href="'+url(l)+'">ブログ第'+l+'回 '+LEC[l][0]+'</a>').join('')+'</div><button class="btn sm" data-practice="'+n+'">この章の問題を解く（'+cnt+'問）</button></div>'}).join('');
 $('#notes').addEventListener('click',ev=>{const b=ev.target.closest('[data-practice]');if(!b)return;fsel.value=b.dataset.practice;store.set('s2filter2',fsel.value);pos=0;showView('practice');build()});
 $('#chnav').addEventListener('click',ev=>{const a=ev.target.closest('a');if(!a)return;ev.preventDefault();const t=document.getElementById(a.getAttribute('href').slice(1));if(t)t.scrollIntoView({behavior:'smooth',block:'start'})});
